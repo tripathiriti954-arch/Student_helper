@@ -16,3 +16,4 @@ for i, page in enumerate(reader.pages, start=1):
     text = page.extract_text() or ""
     print(f"--- Page {i} ---")
     print(text)
+
