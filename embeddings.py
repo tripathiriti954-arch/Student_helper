@@ -1,13 +1,22 @@
 from sentence_transformers import SentenceTransformer
 
-# Load embedding model
-embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
 
-# Extract text from chunks
-chunk_texts = [chunk.page_content for chunk in chunks]
+def generate_embeddings(chunks):
 
-# Generate embeddings
-embeddings = embedding_model.encode(chunk_texts)
+    # Load embedding model
+    embedding_model = SentenceTransformer(
+        "all-MiniLM-L6-v2"
+    )
 
-print("Total embeddings:", len(embeddings))
-print("Embedding dimensions:", embeddings.shape)
+    # Extract text from chunks
+    chunk_texts = [
+        chunk.page_content for chunk in chunks
+    ]
+
+    # Generate embeddings
+    embeddings = embedding_model.encode(chunk_texts)
+
+    print("\nTotal Embeddings:", len(embeddings))
+    print("Embedding Dimensions:", embeddings.shape)
+
+    return chunk_texts, embeddings
